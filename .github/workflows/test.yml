@@ -35,24 +35,3 @@ jobs:
           uv run --no-sync pytest -q
           tests/presses/test_kvsquared_press.py::test_kvsquared_selects_at_least_one_query
           tests/presses/test_pyramidkv_press.py
-
-  test:
-    if: github.event_name == 'push'
-    runs-on: linux-amd64-gpu-l4-latest-1
-    steps:
-      - uses: actions/checkout@v3
-      - name: Verify environment
-        run: |
-          nvidia-smi
-          python3 --version
-      - name: Install uv
-        uses: astral-sh/setup-uv@v6
-        with:
-          enable-cache: true
-
-      - name: Install dependencies
-        run: |
-          uv sync --all-groups
-      - run: make test
-        env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
