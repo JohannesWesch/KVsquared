@@ -5,9 +5,38 @@ on:
     branches:
       - main
       - "pull-request/[0-9]+"
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
+  cpu-smoke:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+          cache-dependency-glob: pyproject.toml
+      - name: Install CPU dependencies
+        run: |
+          uv venv
+          uv pip install --torch-backend cpu --group dev -e .
+      - name: Run CPU smoke tests
+        run: >-
+          uv run --no-sync pytest -q
+          tests/presses/test_kvsquared_press.py::test_kvsquared_selects_at_least_one_query
+          tests/presses/test_pyramidkv_press.py
+
   test:
+    if: github.event_name == 'push'
     runs-on: linux-amd64-gpu-l4-latest-1
     steps:
       - uses: actions/checkout@v3
