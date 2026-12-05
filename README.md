@@ -2,6 +2,8 @@
 
 ## KV²
 
+[Paper: KV²: A Self-Refining KV Cache](https://arxiv.org/abs/2610.03198v3) (EACL 2027 Findings).
+
 `KVSquaredPress` ([source](kvpress/presses/kvsquared_press.py)) implements KV², a query-agnostic reusable KV-cache compression method based on selective reconstruction.
 
 ![KV² overview](assets/kvsquared.png)
@@ -40,16 +42,31 @@ answer = pipe(context, question=question, press=press)["answer"]
 ## Minimal Setup
 
 ```bash
-git clone https://github.com/NVIDIA/kvpress.git
-cd kvpress
+git clone https://github.com/JohannesWesch/KVsquared.git
+cd KVsquared
 uv sync
+uv run python -c "from kvpress import KVSquaredPress; print(KVSquaredPress.__name__)"
 ```
 
 For the repository contribution flow, see [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md).
 
 ## Citation
 
-If you use KVPress in your research, please cite:
+If you use KV² in your research, please cite:
+
+```bibtex
+@misc{wesch2026kvsquared,
+  title={{KV$^2$}: A Self-Refining KV Cache},
+  author={Wesch, Johannes and Liu, Danni and Niehues, Jan},
+  year={2026},
+  eprint={2610.03198},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  url={https://arxiv.org/abs/2610.03198}
+}
+```
+
+KV² builds on [NVIDIA KVPress](https://github.com/NVIDIA/kvpress). Please also cite the upstream Expected Attention paper where relevant:
 
 ```bibtex
 @article{devoto2025expectedattention,
